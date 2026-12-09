@@ -5,7 +5,8 @@ import { useState } from 'react';
 import EventoCard from '@/components/EventoCard';
 import EventoRow from '@/components/EventoRow';
 import Filtros from '@/components/Filtros';
-import { Evento } from '@/types/evento';
+import DestacadosHero from '@/components/DestacadosHero';
+import type { Evento } from '@/types/evento';
 
 interface Props {
   eventosIniciales: Evento[];
@@ -69,6 +70,7 @@ export default function EventosContainer({ eventosIniciales }: Props) {
 
   return (
     <>
+      <DestacadosHero eventos={eventosIniciales} />
       <Filtros
         busqueda={busqueda}
         setBusqueda={setBusqueda}

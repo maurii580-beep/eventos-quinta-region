@@ -2,6 +2,7 @@
 import { Suspense } from 'react';
 import { getEventosPublicados } from '@/services/eventos';
 import EventosContainer from '@/components/EventosContainer';
+import { getUrlWebTurismo } from '@/lib/utilsEventos';
 
 // Componente asíncrono que consulta Supabase
 async function ListaEventos() {
@@ -10,10 +11,29 @@ async function ListaEventos() {
 }
 
 export default function HomePage() {
+  const urlTurismo = getUrlWebTurismo();
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Header & Hero */}
       <header className="border-b border-slate-200 bg-white">
+        {urlTurismo && (
+          <div className="bg-teal-900 text-teal-50 text-xs">
+            <div className="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+              <span>
+                ¿Planeas recorrer la Región de Valparaíso? Descubre rutas, gastronomía y patrimonio.
+              </span>
+              <a
+                href={urlTurismo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline hover:text-amber-300 transition-colors"
+              >
+                Ir a la Guía de Turismo →
+              </a>
+            </div>
+          </div>
+        )}
         <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
           <div className="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
           

@@ -14,4 +14,5 @@ export interface Evento {
   precio?: string;
   link_entradas?: string;
   imagen_url?: string;
+  destacado?: boolean;
 }

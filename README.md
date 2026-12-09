@@ -16,6 +16,10 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Enlace a la web de turismo
+
+Configura `NEXT_PUBLIC_TURISMO_URL` con la URL desplegada de la web de turismo en `.env.local` y en las variables de entorno de Vercel. Mientras no esté definida, el banner y los enlaces de turismo no se mostrarán.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
