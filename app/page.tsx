@@ -17,23 +17,6 @@ export default function HomePage() {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Header & Hero */}
       <header className="border-b border-slate-200 bg-white">
-        {urlTurismo && (
-          <div className="bg-teal-900 text-teal-50 text-xs">
-            <div className="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-              <span>
-                ¿Planeas recorrer la Región de Valparaíso? Descubre rutas, gastronomía y patrimonio.
-              </span>
-              <a
-                href={urlTurismo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold underline hover:text-amber-300 transition-colors"
-              >
-                Ir a la Guía de Turismo →
-              </a>
-            </div>
-          </div>
-        )}
         <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
           <div className="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
           
@@ -44,6 +27,16 @@ export default function HomePage() {
           <p className="mt-2 text-slate-600 max-w-xl text-sm sm:text-base">
             Cartelera actualizada diariamente con conciertos, cultura, ferias y actividades en Viña, Valpo, Quilpué y alrededores.
           </p>
+          {urlTurismo && (
+            <a
+              href={urlTurismo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 ring-1 ring-teal-200 transition-colors hover:bg-teal-100 hover:text-teal-950"
+            >
+              ¿Planeas recorrer la Región de Valparaíso? Descubre también lugares para visitar en Nomada Tour →
+            </a>
+          )}
         </div>
       </header>
 
