@@ -136,7 +136,7 @@ export default function Filtros({
       </div>
 
       {/* 3. Recuadros de Categorías con Íconos y Colores */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div className="flex flex-wrap items-center gap-2">
         {CATEGORIAS.map((cat) => {
           const Icono = cat.icon;
           const isSelected = categoriaSeleccionada === cat.id;
@@ -145,11 +145,11 @@ export default function Filtros({
             <button
               key={cat.id}
               onClick={() => setCategoriaSeleccionada(cat.id)}
-              className={`flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-200 
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-200 
                 ${isSelected ? cat.colores + ' shadow-sm ring-1 ring-black/5' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
             >
-              <Icono className={`w-3.5 h-3.5 ${isSelected ? '' : 'text-slate-400'}`} />
-              {cat.label}
+              <Icono className={`w-3.5 h-3.5 shrink-0 ${isSelected ? '' : 'text-slate-400'}`} />
+              <span>{cat.label}</span>
             </button>
           );
         })}
