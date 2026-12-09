@@ -1,92 +1,157 @@
 'use client';
 
-import { Calendar, ExternalLink, MapPin, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  MapPin,
+  Sparkles,
+} from 'lucide-react';
 import type { Evento } from '@/types/evento';
 import { getImagenPorCategoria } from '@/lib/utilsEventos';
 
 export default function DestacadosHero({ eventos }: { eventos: Evento[] }) {
-  const destacados = eventos.filter((evento) => evento.destacado).slice(0, 3);
+  const destacados = eventos.filter((evento) => evento.destacado);
+  const [indiceActual, setIndiceActual] = useState(0);
+  const [pausado, setPausado] = useState(false);
+  const indiceSeguro = destacados.length ? indiceActual % destacados.length : 0;
+
+  useEffect(() => {
+    if (destacados.length <= 1 || pausado) return;
+
+    const intervalo = setInterval(() => {
+      setIndiceActual((prev) => (prev + 1) % destacados.length);
+    }, 5000);
+
+    return () => clearInterval(intervalo);
+  }, [destacados.length, pausado]);
 
   if (destacados.length === 0) return null;
 
+  const anterior = () => {
+    setIndiceActual((prev) => (prev - 1 + destacados.length) % destacados.length);
+  };
+
+  const siguiente = () => {
+    setIndiceActual((prev) => (prev + 1) % destacados.length);
+  };
+
+  const eventoActual = destacados[indiceSeguro];
+  const fallbackImg = getImagenPorCategoria(eventoActual.categoria);
+
   return (
-    <section className="mb-10">
-      <div className="flex items-center gap-2 mb-4">
-        <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700">
-          <Sparkles className="w-4 h-4" />
+    <section className="mb-6" aria-label="Destacados de la Semana">
+      <div
+        onMouseEnter={() => setPausado(true)}
+        onMouseLeave={() => setPausado(false)}
+        className="group relative w-full h-[210px] sm:h-[250px] rounded-2xl overflow-hidden bg-slate-900 text-white shadow-md"
+      >
+        <img
+          key={eventoActual.id}
+          src={eventoActual.imagen_url || fallbackImg}
+          alt={eventoActual.titulo}
+          onError={(e) => {
+            if (e.currentTarget.src === fallbackImg) {
+              e.currentTarget.onerror = null;
+            } else {
+              e.currentTarget.src = fallbackImg;
+            }
+          }}
+          className="absolute inset-0 w-full h-full object-cover opacity-75 transition-all duration-500"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-slate-950/20" />
+
+        <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between z-10">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm">
+            <Sparkles className="w-3 h-3" />
+            Destacado · {eventoActual.comuna}
+          </span>
+
+          <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-black/60 backdrop-blur-sm">
+            {eventoActual.es_gratuito ? 'Gratis' : eventoActual.precio || 'Entrada'}
+          </span>
         </div>
-        <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-          Destacados de la Semana
-        </h2>
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {destacados.map((evento) => {
-          const imagenRespaldo = getImagenPorCategoria(evento.categoria);
-
-          return (
-            <article
-              key={evento.id}
-              className="group relative rounded-2xl overflow-hidden bg-slate-900 text-white shadow-md hover:shadow-xl transition-all flex flex-col justify-end min-h-[240px]"
+        {destacados.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={anterior}
+              aria-label="Anterior"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full bg-black/40 hover:bg-black/75 text-white/90 hover:text-white backdrop-blur-sm transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100"
             >
-              <img
-                src={evento.imagen_url || imagenRespaldo}
-                alt={evento.titulo}
-                onError={(e) => {
-                  if (e.currentTarget.src === imagenRespaldo) {
-                    e.currentTarget.onerror = null;
-                  } else {
-                    e.currentTarget.src = imagenRespaldo;
-                  }
-                }}
-                className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500"
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={siguiente}
+              aria-label="Siguiente"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full bg-black/40 hover:bg-black/75 text-white/90 hover:text-white backdrop-blur-sm transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </>
+        )}
+
+        <div className="absolute bottom-7 left-4 right-4 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="font-extrabold text-lg sm:text-2xl leading-tight truncate">
+              {eventoActual.titulo}
+            </h2>
+
+            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-200">
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                {new Date(`${eventoActual.fecha_inicio}T00:00:00`).toLocaleDateString('es-CL', {
+                  weekday: 'short',
+                  day: 'numeric',
+                  month: 'short',
+                })}
+                {eventoActual.hora ? ` · ${eventoActual.hora} hrs` : ''}
+              </span>
+
+              <span className="inline-flex items-center gap-1 truncate">
+                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                {eventoActual.lugar}
+              </span>
+            </div>
+          </div>
+
+          {eventoActual.link_entradas && (
+            <a
+              href={eventoActual.link_entradas}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-start sm:self-end shrink-0 inline-flex items-center gap-1.5 text-xs font-bold bg-white text-slate-900 hover:bg-amber-400 px-3.5 py-2 rounded-xl transition-colors shadow-sm"
+            >
+              <span>Ver panorama</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
+
+        {destacados.length > 1 && (
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
+            {destacados.map((evento, indice) => (
+              <button
+                key={evento.id}
+                type="button"
+                onClick={() => setIndiceActual(indice)}
+                aria-label={`Ir al destacado ${indice + 1}`}
+                aria-current={indice === indiceSeguro}
+                className={`h-1.5 rounded-full transition-all ${
+                  indice === indiceSeguro
+                    ? 'w-6 bg-amber-400'
+                    : 'w-2 bg-white/50 hover:bg-white/80'
+                }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
-
-              <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-sm">
-                  Imperdible · {evento.comuna}
-                </span>
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-black/60 backdrop-blur-sm">
-                  {evento.es_gratuito ? 'Gratis' : evento.precio || 'Entrada'}
-                </span>
-              </div>
-
-              <div className="relative p-5 z-10">
-                <h3 className="font-bold text-base sm:text-lg leading-snug line-clamp-2 group-hover:text-amber-300 transition-colors">
-                  {evento.titulo}
-                </h3>
-
-                <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-amber-400" />
-                    {new Date(`${evento.fecha_inicio}T00:00:00`).toLocaleDateString('es-CL', {
-                      weekday: 'short',
-                      day: 'numeric',
-                      month: 'short',
-                    })}
-                  </span>
-                  <span className="inline-flex items-center gap-1 truncate">
-                    <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                    {evento.lugar}
-                  </span>
-                </div>
-
-                {evento.link_entradas && (
-                  <a
-                    href={evento.link_entradas}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-lg transition-colors"
-                  >
-                    <span>Ver panorama</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
