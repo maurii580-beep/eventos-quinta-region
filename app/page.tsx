@@ -1,5 +1,6 @@
 // app/page.tsx
 import { Suspense } from 'react';
+import { Compass, ExternalLink } from 'lucide-react';
 import { getEventosPublicados } from '@/services/eventos';
 import EventosContainer from '@/components/EventosContainer';
 import { getUrlWebTurismo } from '@/lib/utilsEventos';
@@ -21,22 +22,24 @@ export default function HomePage() {
           <div className="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
           
           </div>
+          {urlTurismo && (
+            <a
+              href={urlTurismo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-4 inline-flex items-center gap-2 rounded-full bg-teal-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            >
+              <Compass className="h-4 w-4" />
+              Conoce lugares para visitar en Nomada Tour
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Eventos y actividades en la V Región.
           </h1>
           <p className="mt-2 text-slate-600 max-w-xl text-sm sm:text-base">
             Cartelera actualizada diariamente con conciertos, cultura, ferias y actividades en Viña, Valpo, Quilpué y alrededores.
           </p>
-          {urlTurismo && (
-            <a
-              href={urlTurismo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 ring-1 ring-teal-200 transition-colors hover:bg-teal-100 hover:text-teal-950"
-            >
-              ¿Planeas recorrer la Región de Valparaíso? Descubre también lugares para visitar en Nomada Tour →
-            </a>
-          )}
         </div>
       </header>
 

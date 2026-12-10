@@ -1,6 +1,7 @@
 import type { Evento } from '@/types/evento';
 
 const URL_WEB_TURISMO = process.env.NEXT_PUBLIC_TURISMO_URL?.trim();
+const URL_WEB_TURISMO_DEFAULT = 'https://nomadatour.cl';
 const ZONA_HORARIA = 'America/Santiago';
 const IMAGEN_RESPALDO =
   'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80';
@@ -101,9 +102,7 @@ function escaparTextoICS(texto: string): string {
 }
 
 export function getUrlWebTurismo(): string | undefined {
-  if (!URL_WEB_TURISMO) return undefined;
-
-  const url = new URL(URL_WEB_TURISMO);
+  const url = new URL(URL_WEB_TURISMO || URL_WEB_TURISMO_DEFAULT);
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
     throw new Error('NEXT_PUBLIC_TURISMO_URL debe usar http o https.');
   }
@@ -112,6 +111,8 @@ export function getUrlWebTurismo(): string | undefined {
 }
 
 export function getEnlaceTurismoComuna(comuna: string): string | undefined {
+  if (!URL_WEB_TURISMO) return undefined;
+
   const urlBase = getUrlWebTurismo();
   if (!urlBase) return undefined;
 

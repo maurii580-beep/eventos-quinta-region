@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Enlace a la web de turismo
 
-Configura `NEXT_PUBLIC_TURISMO_URL` con la URL desplegada de la web de turismo en `.env.local` y en las variables de entorno de Vercel. Mientras no esté definida, el banner y los enlaces de turismo no se mostrarán.
+El botón hacia Nomada Tour usa `https://nomadatour.cl` por defecto. Si cambia el dominio, configura `NEXT_PUBLIC_TURISMO_URL` en `.env.local` y en las variables de entorno de Vercel. Los enlaces a destinos específicos por comuna solo aparecen cuando esta variable está configurada.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
