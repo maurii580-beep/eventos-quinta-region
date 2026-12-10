@@ -6,6 +6,7 @@ import EventoCard from '@/components/EventoCard';
 import EventoRow from '@/components/EventoRow';
 import Filtros from '@/components/Filtros';
 import DestacadosHero from '@/components/DestacadosHero';
+import ProximosEventosCarousel from '@/components/ProximosEventosCarousel';
 import type { Evento } from '@/types/evento';
 
 interface Props {
@@ -70,6 +71,7 @@ export default function EventosContainer({ eventosIniciales }: Props) {
 
   return (
     <>
+      <ProximosEventosCarousel eventos={eventosIniciales} />
       <DestacadosHero eventos={eventosIniciales} />
       <Filtros
         busqueda={busqueda}
