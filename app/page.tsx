@@ -19,9 +19,6 @@ export default function HomePage() {
       {/* Header & Hero */}
       <header className="border-b border-slate-200 bg-white">
         <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
-          <div className="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3">
-          
-          </div>
           {urlTurismo && (
             <a
               href={urlTurismo}
