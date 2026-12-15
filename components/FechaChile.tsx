@@ -19,6 +19,7 @@ const celebracionesFijas: Record<string, string> = {
   '12-03': 'Día de la Secretaria',
   '12-08': 'Día de la Inmaculada Concepción',
   '12-25': 'Navidad',
+  '12-15': 'Día del Otaku · Día del Cupcake',
 };
 
 function obtenerCelebraciones(year: number, month: number, day: number) {
