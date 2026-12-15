@@ -7,23 +7,45 @@ const ZONA_HORARIA_CHILE = 'America/Santiago';
 
 const celebracionesFijas: Record<string, string> = {
   '01-01': 'Año Nuevo',
-  '03-08': 'Día Internacional de la Mujer',
-  '05-01': 'Día del Trabajador',
-  '05-21': 'Día de las Glorias Navales',
-  '05-24': 'Día del Completo',
-  '08-20': 'Día de la Papa Frita',
-  '09-18': 'Fiestas Patrias',
-  '09-19': 'Día de las Glorias del Ejército',
-  '10-31': 'Día de las Iglesias Evangélicas y Protestantes',
-  '11-01': 'Día de Todos los Santos',
-  '12-03': 'Día de la Secretaria',
-  '12-08': 'Día de la Inmaculada Concepción',
-  '12-25': 'Navidad',
-  '12-15': 'Día del Otaku · Día del Cupcake',
+  '06-01': 'Día de los Reyes Magos',
+  '14-01': 'Día del Orgullo Friki',
+  '14-02': 'Día de San Valentín',
+  '08-03': 'Día Internacional de la Mujer',
+  '01-05': 'Día del Trabajador',
+  '10-05': 'Día Oficial de la Madre',
+  '21-05': 'Día de las Glorias Navales',
+  '24-05': 'Día del Completo',
+  '29-06': 'Día del Pisco Sour',
+  '16-07': 'Día del Helado',
+  '20-08': 'Día de la Papa Frita',
+  '18-09': 'Fiestas Patrias',
+  '19-09': 'Día de las Glorias del Ejército',
+  '31-10': 'Día de las Iglesias Evangélicas y Protestantes',
+  '01-11': 'Día de Todos los Santos',
+  '03-12': 'Día de la Secretaria',
+  '08-12': 'Día de la Inmaculada Concepción',
+  '15-12': 'Día del Otaku · Día del Cupcake',
+  '16-12': 'Día del Chocolate',
+  '17-12': 'Día del Juguete',
+  '18-12': 'Día del Orgullo Nerd',
+  '19-12': 'Día Nacional Contra el Femicidio',
+  '20-12': 'Día del Árbol',
+  '21-12': 'Día del Abrazo',
+  '22-12': 'Día del Mago',
+  '23-12': 'Día del Regalo',
+  '24-12': 'Nochebuena',
+  '25-12': 'Navidad',
+  '26-12': 'Día del Boxeador',
+  '27-12': 'Día del Cine',
+  '28-12': 'Día de los Santos Inocentes',
+  '29-12': 'Día del Pijama',
+  '30-12': 'Día del Cómic',
+  '31-12': 'Día de la Nochevieja'
+
 };
 
 function obtenerCelebraciones(year: number, month: number, day: number) {
-  const clave = `${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const clave = `${String(day).padStart(2, '0')}-${String(month).padStart(2, '0')}`;
   const celebraciones = [celebracionesFijas[clave]];
 
   if (month === 5 && day === 8 + ((7 - new Date(Date.UTC(year, 4, 1)).getUTCDay()) % 7)) {
@@ -53,17 +75,11 @@ function obtenerFechaChile(now: Date) {
   const month = Number(obtenerParte('month'));
   const day = Number(obtenerParte('day'));
   const fechaISO = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-  const fechaTexto = new Intl.DateTimeFormat('es-CL', {
-    timeZone: ZONA_HORARIA_CHILE,
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(now);
+  const fechaTexto = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
 
   return {
     fechaISO,
-    fechaTexto: fechaTexto.charAt(0).toLocaleUpperCase('es-CL') + fechaTexto.slice(1),
+    fechaTexto,
     celebraciones: obtenerCelebraciones(year, month, day),
   };
 }
