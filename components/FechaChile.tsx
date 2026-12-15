@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CalendarDays, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 const ZONA_HORARIA_CHILE = 'America/Santiago';
 
@@ -87,14 +87,9 @@ export default function FechaChile() {
       aria-live="polite"
       className="w-full shrink-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:w-64"
     >
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-800">
-        <CalendarDays className="h-4 w-4" />
-        Hoy en Chile
-      </div>
-
       <time
         dateTime={fecha?.fechaISO}
-        className="mt-2 block text-sm font-semibold text-slate-800"
+        className="block text-sm font-semibold text-slate-800"
       >
         {fecha?.fechaTexto ?? 'Cargando fecha...'}
       </time>
