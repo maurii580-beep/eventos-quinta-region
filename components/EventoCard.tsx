@@ -30,6 +30,7 @@ export default function EventoCard({ evento }: Props) {
 
   const esDescripcionLarga = evento.descripcion && evento.descripcion.length > 95;
   const imagenRespaldo = getImagenPorCategoria(evento.categoria);
+  const imagen = evento.imagen_url || imagenRespaldo;
   const enlaceTurismo = getEnlaceTurismoComuna(evento.comuna);
 
   const manejarCompartir = async () => {
@@ -64,9 +65,23 @@ export default function EventoCard({ evento }: Props) {
       {/* Contenedor de Imagen con fallback por categoría */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
         <img
-          src={evento.imagen_url || imagenRespaldo}
+          src={imagen}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-xl"
+          loading="lazy"
+          onError={(e) => {
+            if (e.currentTarget.src === imagenRespaldo) {
+              e.currentTarget.onerror = null;
+            } else {
+              e.currentTarget.src = imagenRespaldo;
+            }
+          }}
+        />
+        <img
+          src={imagen}
           alt={evento.titulo}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="relative z-10 h-full w-full object-contain"
           loading="lazy"
           onError={(e) => {
             if (e.currentTarget.src === imagenRespaldo) {
