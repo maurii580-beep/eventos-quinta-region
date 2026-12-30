@@ -63,6 +63,8 @@ export default function ProximosEventosCarousel({ eventos }: { eventos: Evento[]
           src={eventoActual.imagen_url || imagenRespaldo}
           alt=""
           aria-hidden="true"
+          loading="eager"
+          fetchPriority={indiceSeguro === 0 ? 'high' : 'auto'}
           onError={(event) => {
             if (event.currentTarget.src === imagenRespaldo) {
               event.currentTarget.onerror = null;
@@ -148,10 +150,14 @@ export default function ProximosEventosCarousel({ eventos }: { eventos: Evento[]
                 onClick={() => setIndiceActual(indice)}
                 aria-label={`Mostrar evento ${indice + 1}: ${evento.titulo}`}
                 aria-current={indice === indiceSeguro}
-                className={`h-1.5 rounded-full transition-all ${
-                  indice === indiceSeguro ? 'w-6 bg-amber-400' : 'w-2 bg-white/60 hover:bg-white'
-                }`}
-              />
+                className="flex h-6 w-6 items-center justify-center rounded-full"
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all ${
+                    indice === indiceSeguro ? 'w-6 bg-amber-400' : 'w-2 bg-white/60 hover:bg-white'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}

@@ -143,12 +143,16 @@ export default function DestacadosHero({ eventos }: { eventos: Evento[] }) {
                 onClick={() => setIndiceActual(indice)}
                 aria-label={`Ir al destacado ${indice + 1}`}
                 aria-current={indice === indiceSeguro}
-                className={`h-1.5 rounded-full transition-all ${
-                  indice === indiceSeguro
-                    ? 'w-6 bg-amber-400'
-                    : 'w-2 bg-white/50 hover:bg-white/80'
-                }`}
-              />
+                className="flex h-6 w-6 items-center justify-center rounded-full"
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all ${
+                    indice === indiceSeguro
+                      ? 'w-6 bg-amber-400'
+                      : 'w-2 bg-white/50 hover:bg-white/80'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}

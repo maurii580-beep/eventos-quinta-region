@@ -78,20 +78,37 @@ export default function Filtros({
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder="Buscar por artista, obra, lugar o evento..."
-            className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
+            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-10 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
           {busqueda && (
-            <button onClick={() => setBusqueda('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <button
+              type="button"
+              onClick={() => setBusqueda('')}
+              aria-label="Borrar búsqueda"
+              className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-slate-400 hover:text-slate-600"
+            >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
 
         <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-end sm:self-auto">
-          <button onClick={() => setVista('grid')} className={`p-2 rounded-lg text-xs transition-all ${vista === 'grid' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}>
+          <button
+            type="button"
+            onClick={() => setVista('grid')}
+            aria-label="Vista de tarjetas"
+            aria-pressed={vista === 'grid'}
+            className={`min-h-11 min-w-11 rounded-lg p-2 text-xs transition-all ${vista === 'grid' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+          >
             <Grid className="w-4 h-4" />
           </button>
-          <button onClick={() => setVista('agenda')} className={`p-2 rounded-lg text-xs transition-all ${vista === 'agenda' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}>
+          <button
+            type="button"
+            onClick={() => setVista('agenda')}
+            aria-label="Vista de agenda"
+            aria-pressed={vista === 'agenda'}
+            className={`min-h-11 min-w-11 rounded-lg p-2 text-xs transition-all ${vista === 'agenda' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'}`}
+          >
             <List className="w-4 h-4" />
           </button>
         </div>
@@ -103,8 +120,10 @@ export default function Filtros({
           {['Todos', 'Hoy', 'Fin de semana', 'Este mes'].map((opcion) => (
             <button
               key={opcion}
+              type="button"
               onClick={() => setFiltroFecha(opcion)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${filtroFecha === opcion ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+              aria-pressed={filtroFecha === opcion}
+              className={`min-h-11 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${filtroFecha === opcion ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
             >
               {opcion}
             </button>
@@ -114,10 +133,14 @@ export default function Filtros({
         <div className="flex items-center gap-3 w-full sm:w-auto">
           {/* Menú Desplegable Comunas */}
           <div className="relative flex-1 sm:flex-none">
+            <label htmlFor="filtro-comuna" className="sr-only">
+              Filtrar por comuna
+            </label>
             <select
+              id="filtro-comuna"
               value={comunaSeleccionada}
               onChange={(e) => setComunaSeleccionada(e.target.value)}
-              className="appearance-none w-full sm:w-48 pl-3 pr-9 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-sm"
+              className="min-h-11 w-full cursor-pointer appearance-none rounded-xl border border-slate-200 bg-white py-2 pl-3 pr-9 text-xs font-medium text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:w-48"
             >
               {COMUNAS.map((comuna) => (
                 <option key={comuna} value={comuna}>{comuna}</option>
@@ -127,8 +150,10 @@ export default function Filtros({
           </div>
 
           <button
+            type="button"
             onClick={() => setSoloGratis(!soloGratis)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all shrink-0 ${soloGratis ? 'bg-emerald-50 text-emerald-700 border-emerald-300 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+            aria-pressed={soloGratis}
+            className={`min-h-11 shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${soloGratis ? 'bg-emerald-50 text-emerald-700 border-emerald-300 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
           >
             Gratuitos
           </button>
@@ -144,8 +169,10 @@ export default function Filtros({
           return (
             <button
               key={cat.id}
+              type="button"
               onClick={() => setCategoriaSeleccionada(cat.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-200 
+              aria-pressed={isSelected}
+              className={`flex min-h-11 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all duration-200
                 ${isSelected ? cat.colores + ' shadow-sm ring-1 ring-black/5' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
             >
               <Icono className={`w-3.5 h-3.5 shrink-0 ${isSelected ? '' : 'text-slate-400'}`} />
@@ -161,7 +188,11 @@ export default function Filtros({
           Mostrando <span className="text-slate-800 font-semibold">{totalResultados}</span> panoramas
         </span>
         {hayFiltrosActivos && (
-          <button onClick={onLimpiar} className="text-rose-600 hover:text-rose-700 font-semibold">
+          <button
+            type="button"
+            onClick={onLimpiar}
+            className="inline-flex min-h-11 items-center text-rose-600 hover:text-rose-700 font-semibold"
+          >
             Limpiar filtros
           </button>
         )}
