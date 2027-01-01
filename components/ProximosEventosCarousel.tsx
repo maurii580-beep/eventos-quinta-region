@@ -44,8 +44,8 @@ export default function ProximosEventosCarousel({ eventos }: { eventos: Evento[]
   };
 
   return (
-    <section className="mb-6" aria-label="Próximos eventos">
-      <h2 className="mb-3 text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+    <section className="mb-4 sm:mb-6" aria-label="Próximos eventos">
+      <h2 className="mb-2 text-base font-extrabold tracking-tight text-slate-900 sm:mb-3 sm:text-xl">
         Próximos eventos
       </h2>
 
@@ -56,7 +56,7 @@ export default function ProximosEventosCarousel({ eventos }: { eventos: Evento[]
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setPausado(false);
         }}
-        className="group relative isolate flex min-h-52 items-end overflow-hidden rounded-2xl bg-slate-900 text-white shadow-md sm:min-h-60"
+        className="group relative isolate flex min-h-40 items-end overflow-hidden rounded-2xl bg-slate-900 text-white shadow-md sm:min-h-60"
       >
         <img
           key={eventoActual.id}
@@ -106,12 +106,12 @@ export default function ProximosEventosCarousel({ eventos }: { eventos: Evento[]
           </>
         )}
 
-        <div className="flex w-full flex-col gap-3 px-5 pb-9 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+        <div className="flex w-full flex-col gap-2 px-4 pb-8 pt-14 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-8 sm:pb-9 sm:pt-16">
           <div className="min-w-0">
-            <h3 className="line-clamp-2 text-xl font-extrabold leading-tight sm:text-2xl">
+            <h3 className="line-clamp-2 text-lg font-extrabold leading-tight sm:text-2xl">
               {eventoActual.titulo}
             </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-200 sm:text-sm">
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-200 sm:mt-2 sm:gap-x-4 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <CalendarDays className="h-4 w-4 shrink-0 text-amber-400" />
                 {new Date(`${eventoActual.fecha_inicio}T00:00:00`).toLocaleDateString('es-CL', {

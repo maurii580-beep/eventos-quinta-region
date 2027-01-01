@@ -92,7 +92,7 @@ export default function EventosContainer({ eventosIniciales }: Props) {
 
       {eventosFiltrados.length > 0 ? (
         vista === 'grid' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {eventosFiltrados.map((evento) => (
               <EventoCard key={evento.id} evento={evento} />
             ))}

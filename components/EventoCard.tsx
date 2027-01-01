@@ -114,13 +114,13 @@ export default function EventoCard({ evento }: Props) {
       </div>
 
       {/* Contenido */}
-      <div className="p-5 flex-1 flex flex-col justify-between">
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
           <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wider">
             {evento.categoria}
           </span>
 
-          <h3 className="mt-1 text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+          <h3 className="mt-1 text-base font-bold text-slate-900 transition-colors group-hover:text-indigo-600 sm:text-lg">
             {evento.titulo}
           </h3>
 
@@ -150,7 +150,7 @@ export default function EventoCard({ evento }: Props) {
 
         <div>
           {/* Metadatos (Fecha y Lugar) */}
-          <div className="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-500">
+          <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs text-slate-500 sm:mt-5 sm:pt-4">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
               <span>
@@ -184,7 +184,7 @@ export default function EventoCard({ evento }: Props) {
           </div>
 
           {/* Botones de Acción (Detalles + Calendario + Compartir) */}
-          <div className="mt-4 flex items-center gap-2 relative">
+          <div className="relative mt-3 flex items-center gap-2 sm:mt-4">
             {evento.link_entradas && (
               <a
                 href={evento.link_entradas}

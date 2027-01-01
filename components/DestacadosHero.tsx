@@ -42,11 +42,11 @@ export default function DestacadosHero({ eventos }: { eventos: Evento[] }) {
   const fallbackImg = getImagenPorCategoria(eventoActual.categoria);
 
   return (
-    <section className="mb-6" aria-label="Destacados de la Semana">
+    <section className="mb-4 sm:mb-6" aria-label="Destacados de la Semana">
       <div
         onMouseEnter={() => setPausado(true)}
         onMouseLeave={() => setPausado(false)}
-        className="group relative w-full h-[210px] sm:h-[250px] rounded-2xl overflow-hidden bg-slate-900 text-white shadow-md"
+        className="group relative h-[160px] w-full overflow-hidden rounded-2xl bg-slate-900 text-white shadow-md sm:h-[250px]"
       >
         <img
           key={eventoActual.id}
@@ -97,13 +97,13 @@ export default function DestacadosHero({ eventos }: { eventos: Evento[] }) {
           </>
         )}
 
-        <div className="absolute bottom-7 left-4 right-4 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div className="absolute bottom-6 left-3 right-3 z-10 flex flex-col justify-between gap-1 sm:bottom-7 sm:left-6 sm:right-6 sm:flex-row sm:items-end sm:gap-2">
           <div className="min-w-0">
-            <h2 className="font-extrabold text-lg sm:text-2xl leading-tight truncate">
+            <h2 className="truncate text-base font-extrabold leading-tight sm:text-2xl">
               {eventoActual.titulo}
             </h2>
 
-            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-200">
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-200 sm:gap-3 sm:text-xs">
               <span className="inline-flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 {new Date(`${eventoActual.fecha_inicio}T00:00:00`).toLocaleDateString('es-CL', {

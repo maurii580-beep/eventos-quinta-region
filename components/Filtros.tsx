@@ -68,9 +68,9 @@ export default function Filtros({
     soloGratis;
 
   return (
-    <div className="space-y-5 mb-8">
+    <div className="mb-5 space-y-3 sm:mb-8 sm:space-y-5">
       {/* 1. Buscador y Selector de Vista */}
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      <div className="flex flex-row items-center justify-between gap-2 sm:flex-row sm:gap-3">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -92,7 +92,7 @@ export default function Filtros({
           )}
         </div>
 
-        <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl self-end sm:self-auto">
+        <div className="flex shrink-0 items-center gap-1 self-auto rounded-xl bg-slate-100 p-1 sm:self-auto">
           <button
             type="button"
             onClick={() => setVista('grid')}
@@ -116,14 +116,14 @@ export default function Filtros({
 
       {/* 2. Filtros de Fecha, Gratuito y Menú Desplegable de Comunas */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <div className="flex max-w-full shrink-0 items-center gap-1.5 overflow-x-auto rounded-xl bg-slate-100 p-1">
           {['Todos', 'Hoy', 'Fin de semana', 'Este mes'].map((opcion) => (
             <button
               key={opcion}
               type="button"
               onClick={() => setFiltroFecha(opcion)}
               aria-pressed={filtroFecha === opcion}
-              className={`min-h-11 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${filtroFecha === opcion ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`min-h-10 shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-all sm:min-h-11 sm:px-3 sm:text-xs ${filtroFecha === opcion ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
             >
               {opcion}
             </button>
@@ -161,7 +161,7 @@ export default function Filtros({
       </div>
 
       {/* 3. Recuadros de Categorías con Íconos y Colores */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {CATEGORIAS.map((cat) => {
           const Icono = cat.icon;
           const isSelected = categoriaSeleccionada === cat.id;
@@ -172,7 +172,7 @@ export default function Filtros({
               type="button"
               onClick={() => setCategoriaSeleccionada(cat.id)}
               aria-pressed={isSelected}
-              className={`flex min-h-11 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all duration-200
+              className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-200 sm:min-h-11 sm:px-3 sm:text-xs
                 ${isSelected ? cat.colores + ' shadow-sm ring-1 ring-black/5' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
             >
               <Icono className={`w-3.5 h-3.5 shrink-0 ${isSelected ? '' : 'text-slate-400'}`} />

@@ -101,19 +101,19 @@ export default function FechaChile() {
     <aside
       aria-label="Fecha y celebraciones en Chile"
       aria-live="polite"
-      className="w-full shrink-0 rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:w-64"
+      className="w-[104px] shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-2 text-right shadow-sm sm:w-64 sm:rounded-2xl sm:p-4 sm:text-left"
     >
       <time
         dateTime={fecha?.fechaISO}
-        className="block text-sm font-semibold text-slate-800"
+        className="block text-xs font-semibold text-slate-800 sm:text-sm"
       >
         {fecha?.fechaTexto ?? 'Cargando fecha...'}
       </time>
 
-      <p className="mt-2 flex items-start gap-1.5 text-xs leading-relaxed text-slate-600">
+      <p className="mt-1 flex items-start justify-end gap-1 text-[10px] leading-tight text-slate-600 sm:mt-2 sm:justify-start sm:gap-1.5 sm:text-xs sm:leading-relaxed">
         {fecha?.celebraciones ? (
           <>
-            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
+            <Sparkles className="mt-0.5 hidden h-3.5 w-3.5 shrink-0 text-amber-500 sm:block" />
             <span>{fecha.celebraciones}</span>
           </>
         ) : (
